@@ -12,6 +12,8 @@ from app.dispatch_feature import router as feature_router
 from app.dispatch_business import router as business_router
 from app.analysis import router as analysis_router
 from app.intake import router as intake_router
+from app.handover import router as handover_router
+from app.handover import supervise_router as supervise_handover_router
 from app.config import settings
 from app.routers import ROUTERS
 from app.store import store
@@ -44,5 +46,8 @@ app.include_router(feature_router)
 app.include_router(business_router)
 app.include_router(analysis_router)
 app.include_router(intake_router)
+# 外送交接的固定路径必须先于通用 /api/{module} 资源路由注册。
+app.include_router(handover_router)
+app.include_router(supervise_handover_router)
 for module in ROUTERS:
     app.include_router(module.router)
